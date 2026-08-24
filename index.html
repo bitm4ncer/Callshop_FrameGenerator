@@ -19,8 +19,8 @@ Query Parameters Reference:
 Example Query Parameter Strings:
 
 - ?show=Radio+Session&artist=DJ+Night&date=2026-08-25&time=20:00&city=VIE
-- ?show=Deep+Dive&artist=Anna+Log&date=2026-09-01&time=14:30&city=DUS&customCity=BER&overlay=black&blueprint=square&align=top&exportMode=all&imageUrl=https://picsum.photos/600/800
-- ?show=Deep+Dive&artist=Anna+Log&date=2026-09-01&time=14:30&city=DUS&customCity=BER&overlay=black&blueprint=square&align=top&exportMode=all
+- ?show=Deep+Dive&artist=Anna+Log&date=2026-09-01&time=14:30&city=DUS&customCity=BER&overlay=black&blueprint=original&align=top&exportMode=all&imageUrl=https://picsum.photos/600/800
+- ?show=Deep+Dive&artist=Anna+Log&date=2026-09-01&time=14:30&city=DUS&customCity=BER&overlay=black&blueprint=original&align=top&exportMode=all
 
  -->
 
@@ -105,8 +105,8 @@ Example Query Parameter Strings:
 
     <div class="date-time">
       <div>
-        <label>
-          <input type="date" id="dateInput" required>
+        <label lang="en-GB">
+          <input type="text" id="dateInput" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" required>
         </label>
       </div>
       <div>
