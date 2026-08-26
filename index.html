@@ -1,8 +1,32 @@
 <!DOCTYPE html>
+<!--
+The form can be autofilled with query parameters.
+
+Query Parameters Reference:
+
+- show: Any text string (e.g., show=Morning+Show)
+- artist: Any text string (e.g., artist=DJ+Example)
+- date: YYYY-MM-DD (e.g., date=2026-08-25)
+- time: HH:MM (24-hour) (e.g., time=18:30)
+- city: DUS, LPZ, VIE (e.g., city=VIE)
+- customCity: Any text string (e.g., customCity=BER)
+- overlay: none, gray, black (e.g., overlay=gray)
+- blueprint: original (3×4), square (1×1) (e.g., blueprint=square)
+- align: center, top, bottom, left, right (e.g., align=top)
+- exportMode: current, all (e.g., exportMode=all)
+- imageUrl: Direct link to an image (e.g., imageUrl=https://via.placeholder.com/600x800)
+
+Example Query Parameter Strings:
+
+- ?show=Radio+Session&artist=DJ+Night&date=2026-08-25&time=20:00&city=VIE
+- ?show=Deep+Dive&artist=Anna+Log&date=2026-09-01&time=14:30&city=DUS&customCity=BER&overlay=black&blueprint=original&align=top&exportMode=all&imageUrl=https://picsum.photos/600/800
+- ?show=Deep+Dive&artist=Anna+Log&date=2026-09-01&time=14:30&city=DUS&customCity=BER&overlay=black&blueprint=original&align=top&exportMode=all
+
+ -->
+
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!--<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">-->
   <title>FRAMES_CALLSHOP.RADIO </title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,18 +44,16 @@
       <img id="webpPreview">
     </div>
 
-        <!-- Overlay toggle section -->
-        <div class="overlay-toggle-section">
-        
-          <div class="toggle-switch overlay-toggle">
-            <div class="toggle-option active" data-overlay="none"><span>off</span></div>
-            <div class="toggle-option" data-overlay="gray"><span>light</span></div>
-            <div class="toggle-option" data-overlay="black"><span>dark</span></div>
-        
-          </div>
-        </div>
+    <!-- Overlay toggle section -->
+    <div class="overlay-toggle-section">
+      <div class="toggle-switch overlay-toggle">
+        <div class="toggle-option active" data-overlay="none"><span>off</span></div>
+        <div class="toggle-option" data-overlay="gray"><span>light</span></div>
+        <div class="toggle-option" data-overlay="black"><span>dark</span></div>
+      </div>
+    </div>
 
-    <!-- Keep blueprint toggle and alignment controls right below the preview -->
+    <!-- Blueprint toggle and alignment controls -->
     <div class="blueprint-toggle">
       <div class="controls-group">
         <div class="toggle-switch">
@@ -73,8 +95,6 @@
       </div>
     </div>
 
-
-
     <!-- Form Fields -->
     <label>
       <input type="text" id="showInput" placeholder="Enter Show Name" required>
@@ -85,8 +105,8 @@
 
     <div class="date-time">
       <div>
-        <label>
-          <input type="date" id="dateInput" required>
+        <label lang="en-GB">
+          <input type="text" id="dateInput" placeholder="DD/MM/YYYY" pattern="\d{2}/\d{2}/\d{4}" required>
         </label>
       </div>
       <div>
@@ -96,10 +116,9 @@
       </div>
     </div>
 
-    <!-- City and export row right above the save button -->
+    <!-- City and export row -->
     <div class="city-export-row">
       <div class="city-container">
-     
         <div class="city-inputs">
           <div class="select-row">
             <select id="citySelect" required>
@@ -107,43 +126,21 @@
               <option value="LPZ">LPZ</option>
               <option value="VIE">VIE</option>
             </select>
-
             <input type="text" id="customCityInput" placeholder="XYZ" maxlength="10">
           </div>
-          <div class="custom-city-container">
-            
-           
-          </div>
-
-  
-
-
-
+          <div class="custom-city-container"></div>
         </div>
       </div>
-
     </div>
 
-    <!-- Save button right after the city-export row -->
-
-
-
-
-
     <div class="button-group">
-
-      <button type="button" id="saveButton">EXPORT </button>
-
+      <button type="button" id="saveButton">EXPORT</button>
       <div class="export-mode-container">
-  
         <div class="toggle-switch blue-toggle">
           <div class="toggle-option active" data-export-mode="current"><span>Current</span></div>
           <div class="toggle-option" data-export-mode="all"><span>All</span></div>
         </div>
       </div>
-
-      
-     
     </div>
   </form>
 

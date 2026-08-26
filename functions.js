@@ -32,7 +32,7 @@ const templateCache = {};
 /**
  * Initialize the application
  */
-$(document).ready(() => {
+$(document).ready(async () => {
   // Set current date and time
   setCurrentDateTime();
   
@@ -52,6 +52,9 @@ $(document).ready(() => {
   // Set up event listeners
   setupEventListeners();
   setupDragAndDrop();
+
+  // Init autofilled fields from query params
+  await autofillFields();
 });
 
 /**
@@ -618,4 +621,82 @@ function handleDrop(e) {
             alert('Please upload an image file');
         }
     }
+}
+
+async function autofillFields() {
+  const params = new URLSearchParams(window.location.search);
+
+  // 1. Text and Native Inputs
+  const inputMap = {
+    'show': '#showInput',
+    'artist': '#artistInput',
+    'date': '#dateInput',
+    'time': '#timeInput',
+    'customCity': '#customCityInput',
+    'city': '#citySelect'
+  };
+
+  for (const [param, selector] of Object.entries(inputMap)) {
+    if (params.has(param)) {
+      const el = document.querySelector(selector);
+      if (el) {
+        el.value = params.get(param);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+
+  // 2. Toggle Options (Overlay, Blueprint, Export Mode)
+  const toggleMap = {
+    'overlay': '.overlay-toggle .toggle-option[data-overlay="{val}"]',
+    'blueprint': '.blueprint-toggle .toggle-option[data-blueprint="{val}"]',
+    'exportMode': '.export-mode-container .toggle-option[data-export-mode="{val}"]'
+  };
+
+  for (const [param, selectorTemplate] of Object.entries(toggleMap)) {
+    if (params.has(param)) {
+      const val = params.get(param);
+      const target = document.querySelector(selectorTemplate.replace('{val}', val));
+      if (target) {
+        target.click();
+      }
+    }
+  }
+
+  // 3. Alignment Controls
+  if (params.has('align')) {
+    const alignVal = params.get('align');
+    const alignBtn = document.querySelector(`.align-btn[data-align="${alignVal}"]`);
+    if (alignBtn) {
+      alignBtn.click();
+    }
+  }
+
+  // 4. Remote Image URL -> Convert to File -> Attach to #imageInput -> Trigger Change
+  if (params.has('imageUrl')) {
+    const imageUrl = params.get('imageUrl');
+    const fileInput = document.getElementById('imageInput');
+
+    if (fileInput) {
+      try {
+        const response = await fetch(imageUrl);
+        const blob = await response.blob();
+
+        // Extract filename or fallback
+        const fileName = imageUrl.substring(imageUrl.lastIndexOf('/') + 1).split('?')[0] || 'remote-image.png';
+        const file = new File([blob], fileName, { type: blob.type || 'image/png' });
+
+        // Inject File into input using DataTransfer API
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        fileInput.files = dataTransfer.files;
+
+        // Trigger change event so handleImageUpload runs with full data context
+        fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (err) {
+        console.error('Error fetching and attaching image from imageUrl:', err);
+      }
+    }
+  }
 }
