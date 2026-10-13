@@ -266,62 +266,80 @@
     /*opacity: 0.8;*/
   }
 
+  /* The overlay is one full-size layer, not two 680px blocks.
+     html2canvas renders every background as its own gradient tile, used as
+     a repeating pattern. At export scale 2 the tile edge - exactly the old
+     div edge in the middle of the image - wrapped around to the tile's dark
+     end and bled it into one border row: two grey lines at y=670 and y=679
+     of the 1350px frame. A single gradient has no inner tile edge; the
+     remaining edges sit at the image border, where the darkest value is
+     meant to be anyway. */
   .overlay {
     position: absolute;
     left: 0;
+    top: 0;
     width: 100%;
+    height: 100%;
     z-index: 2;
   }
 
-  .overlay-bottom {
-    bottom: 0;
-    height: 680px;
-    opacity: 0.5;
-  }
-  
-  .overlay-top {
-    top: 0;
-    height: 680px;
- 
-  }
-
-  /* Overlay styles - moved from inline to classes */
-  .overlay-gray {
+  /* Same design values as the old gradients, as percent of the frame.
+     3x4 (1080x1350): 58% / 88% of the old 680px block become
+     29.2148% / 44.3259% of 1350px, mirrored again from the bottom.
+     1x1 (1080x1080): the old blocks overlapped between 400 and 680px,
+     where the two gradients compose. The composite is almost flat in
+     that band (at most 0.0012 below the straight line between the two
+     middle stops), so one value 0.0687059 carries it. */
+  #blueprint .overlay-gray {
     background: linear-gradient(
-      to top, 
-      rgba(111, 111, 111, 0.7) 0%, 
-      rgba(104, 104, 104, 0.12) 58%, 
-      rgba(103, 103, 103, 0) 88%
+      to bottom,
+      rgba(111, 111, 111, 0.7) 0%,
+      rgba(104, 104, 104, 0.12) 29.2148%,
+      rgba(103, 103, 103, 0) 44.3259%,
+      rgba(103, 103, 103, 0) 55.6741%,
+      rgba(104, 104, 104, 0.12) 70.7852%,
+      rgba(111, 111, 111, 0.7) 100%
     );
     opacity: 0.5;
   }
 
-  .overlay-top.overlay-gray {
+  #blueprint .overlay-black {
     background: linear-gradient(
-      to bottom, 
-      rgba(111, 111, 111, 0.7) 0%, 
-      rgba(104, 104, 104, 0.12) 58%, 
-      rgba(103, 103, 103, 0) 88%
-    );
-  }
-
-  .overlay-black {
-    background: linear-gradient(
-      to top, 
-      rgba(0, 0, 0, 0.7) 0%, 
-      rgba(0, 0, 0, 0.12) 58%, 
-      rgba(0, 0, 0, 0) 88%
+      to bottom,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.12) 29.2148%,
+      rgba(0, 0, 0, 0) 44.3259%,
+      rgba(0, 0, 0, 0) 55.6741%,
+      rgba(0, 0, 0, 0.12) 70.7852%,
+      rgba(0, 0, 0, 0.7) 100%
     );
     opacity: 0.8;
   }
 
-  .overlay-top.overlay-black {
+  #blueprint_square .overlay-gray {
     background: linear-gradient(
-      to bottom, 
-      rgba(0, 0, 0, 0.7) 0%, 
-      rgba(0, 0, 0, 0.12) 58%, 
-      rgba(0, 0, 0, 0) 88%
+      to bottom,
+      rgba(111, 111, 111, 0.7) 0%,
+      rgba(104, 104, 104, 0.12) 36.5185%,
+      rgba(104, 104, 104, 0.0687059) 44.5926%,
+      rgba(104, 104, 104, 0.0687059) 55.4074%,
+      rgba(104, 104, 104, 0.12) 63.4815%,
+      rgba(111, 111, 111, 0.7) 100%
     );
+    opacity: 0.5;
+  }
+
+  #blueprint_square .overlay-black {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.12) 36.5185%,
+      rgba(0, 0, 0, 0.0687059) 44.5926%,
+      rgba(0, 0, 0, 0.0687059) 55.4074%,
+      rgba(0, 0, 0, 0.12) 63.4815%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+    opacity: 0.8;
   }
 
   .overlay-none {
